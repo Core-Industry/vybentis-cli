@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "source": { "path": "package-lock.json" },
+      "packages": [
+        {
+          "package": {
+            "name": "fixture-express-middleware",
+            "version": "4.0.1",
+            "ecosystem": "npm"
+          },
+          "vulnerabilities": []
+        }
+      ]
+    }
+  ]
+}

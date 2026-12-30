@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "source": { "path": "package-lock.json" },
+      "packages": [
+        {
+          "package": {
+            "name": "fixture-firebase-helper",
+            "version": "3.0.0",
+            "ecosystem": "npm"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-xxxx-yyyy-0003",
+              "summary": "Synthetic fixture advisory for deterministic dependency coverage.",
+              "severity": [{ "score": "9.1" }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

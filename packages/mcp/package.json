@@ -1,0 +1,19 @@
+{
+  "name": "@vybentis/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "@vybentis/contracts": "workspace:*",
+    "@vybentis/rules": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}

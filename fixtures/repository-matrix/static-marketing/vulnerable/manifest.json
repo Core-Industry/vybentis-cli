@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "static-marketing-vulnerable",
+  "stack": "static-marketing",
+  "variant": "vulnerable",
+  "description": "Static marketing fixture with a publicly prefixed signing secret.",
+  "repositoryRoot": "repository",
+  "osvResult": "tool-results/osv.json",
+  "expectations": {
+    "repository": {
+      "present": [{ "ruleId": "SEC_SECRET_019", "asset": "src/config.js" }],
+      "absentRuleIds": [
+        "SEC_FIREBASE_001",
+        "SEC_RLS_003",
+        "SEC_RLS_017",
+        "PAY_WEBHOOK_001",
+        "PAY_PRICE_001",
+        "REL_AICOST_001"
+      ]
+    },
+    "dependencies": {
+      "present": [{ "ruleId": "DEP_VULN_001", "asset": "package-lock.json" }],
+      "absentRuleIds": []
+    }
+  }
+}

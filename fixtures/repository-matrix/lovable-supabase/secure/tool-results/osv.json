@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "source": { "path": "package-lock.json" },
+      "packages": [
+        {
+          "package": {
+            "name": "fixture-web-library",
+            "version": "1.0.1",
+            "ecosystem": "npm"
+          },
+          "vulnerabilities": []
+        }
+      ]
+    }
+  ]
+}

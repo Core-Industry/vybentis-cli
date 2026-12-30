@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "replit-express-vulnerable",
+  "stack": "replit-express",
+  "variant": "vulnerable",
+  "description": "Replit Express fixture with public model configuration and unsafe payment and AI handlers.",
+  "repositoryRoot": "repository",
+  "osvResult": "tool-results/osv.json",
+  "expectations": {
+    "repository": {
+      "present": [
+        { "ruleId": "SEC_SECRET_019", "asset": "src/config.ts" },
+        { "ruleId": "PAY_WEBHOOK_001", "asset": "src/stripe-webhook.ts" },
+        { "ruleId": "PAY_PRICE_001", "asset": "src/checkout.ts" },
+        { "ruleId": "REL_AICOST_001", "asset": "src/ai.ts" }
+      ],
+      "absentRuleIds": ["SEC_FIREBASE_001", "SEC_RLS_003", "SEC_RLS_017"]
+    },
+    "dependencies": {
+      "present": [{ "ruleId": "DEP_VULN_001", "asset": "package-lock.json" }],
+      "absentRuleIds": []
+    }
+  }
+}

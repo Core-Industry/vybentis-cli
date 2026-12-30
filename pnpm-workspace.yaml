@@ -1,0 +1,6 @@
+packages:
+  - cli
+  - packages/*
+
+catalog:
+  zod: 4.6.7

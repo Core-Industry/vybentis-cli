@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "nextjs-firebase-vulnerable",
+  "stack": "nextjs-firebase",
+  "variant": "vulnerable",
+  "description": "Next.js fixture with public Firebase admin configuration, open Firestore rules and unsafe paid flows.",
+  "repositoryRoot": "repository",
+  "osvResult": "tool-results/osv.json",
+  "expectations": {
+    "repository": {
+      "present": [
+        { "ruleId": "SEC_SECRET_019", "asset": "src/firebase-admin-client.ts" },
+        { "ruleId": "SEC_FIREBASE_001", "asset": "firestore.rules" },
+        {
+          "ruleId": "PAY_WEBHOOK_001",
+          "asset": "app/api/stripe-webhook/route.ts"
+        },
+        { "ruleId": "PAY_PRICE_001", "asset": "app/api/checkout/route.ts" },
+        { "ruleId": "REL_AICOST_001", "asset": "app/api/ai/route.ts" }
+      ],
+      "absentRuleIds": ["SEC_RLS_003", "SEC_RLS_004", "SEC_RLS_017"]
+    },
+    "dependencies": {
+      "present": [{ "ruleId": "DEP_VULN_001", "asset": "package-lock.json" }],
+      "absentRuleIds": []
+    }
+  }
+}

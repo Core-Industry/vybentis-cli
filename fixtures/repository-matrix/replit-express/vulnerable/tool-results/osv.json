@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "source": { "path": "package-lock.json" },
+      "packages": [
+        {
+          "package": {
+            "name": "fixture-express-middleware",
+            "version": "4.0.0",
+            "ecosystem": "npm"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-xxxx-yyyy-0004",
+              "summary": "Synthetic fixture advisory for deterministic dependency coverage.",
+              "severity": [{ "score": "6.5" }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

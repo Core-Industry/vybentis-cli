@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "nextjs-firebase-secure",
+  "stack": "nextjs-firebase",
+  "variant": "secure",
+  "description": "Next.js fixture with server only Firebase admin configuration and owner scoped Firestore rules.",
+  "repositoryRoot": "repository",
+  "osvResult": "tool-results/osv.json",
+  "expectations": {
+    "repository": {
+      "present": [],
+      "absentRuleIds": [
+        "SEC_SECRET_019",
+        "SEC_FIREBASE_001",
+        "PAY_WEBHOOK_001",
+        "PAY_PRICE_001",
+        "REL_AICOST_001"
+      ]
+    },
+    "dependencies": {
+      "present": [],
+      "absentRuleIds": ["DEP_VULN_001"]
+    }
+  }
+}

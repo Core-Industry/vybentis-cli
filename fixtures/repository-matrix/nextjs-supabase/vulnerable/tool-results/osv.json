@@ -1,0 +1,23 @@
+{
+  "results": [
+    {
+      "source": { "path": "package-lock.json" },
+      "packages": [
+        {
+          "package": {
+            "name": "fixture-next-plugin",
+            "version": "2.0.0",
+            "ecosystem": "npm"
+          },
+          "vulnerabilities": [
+            {
+              "id": "GHSA-xxxx-yyyy-0002",
+              "summary": "Synthetic fixture advisory for deterministic dependency coverage.",
+              "severity": [{ "score": "8.1" }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

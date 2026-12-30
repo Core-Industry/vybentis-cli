@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+!fixtures/vulnerable/repository-security/.env.production
+.pnpm-store
+coverage
+dist
+node_modules
+*.log
+*.tgz
+
+# Copied into the npm package by cli/scripts/build.mjs.
+/cli/LICENSE
+/cli/NOTICE
+/cli/THIRD_PARTY_NOTICES.txt

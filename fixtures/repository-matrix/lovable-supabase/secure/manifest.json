@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "lovable-supabase-secure",
+  "stack": "lovable-supabase",
+  "variant": "secure",
+  "description": "Lovable style Vite client with public client configuration and bounded server controls.",
+  "repositoryRoot": "repository",
+  "osvResult": "tool-results/osv.json",
+  "expectations": {
+    "repository": {
+      "present": [],
+      "absentRuleIds": [
+        "SEC_SECRET_019",
+        "SEC_RLS_003",
+        "SEC_RLS_004",
+        "SEC_RLS_017",
+        "PAY_WEBHOOK_001",
+        "PAY_PRICE_001",
+        "REL_AICOST_001"
+      ]
+    },
+    "dependencies": {
+      "present": [],
+      "absentRuleIds": ["DEP_VULN_001"]
+    }
+  }
+}

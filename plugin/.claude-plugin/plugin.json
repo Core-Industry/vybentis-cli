@@ -1,0 +1,12 @@
+{
+  "name": "vybentis",
+  "version": "0.1.0",
+  "description": "Scan the current project locally for launch blocking security, payment and AI cost problems, then fix them one by one.",
+  "author": {
+    "name": "Isam Al-Ani"
+  },
+  "homepage": "https://vybentis.dev",
+  "repository": "https://github.com/Core-Industry/vybentis-cli",
+  "license": "Apache-2.0",
+  "keywords": ["security", "scanner", "supabase", "firebase", "stripe"]
+}

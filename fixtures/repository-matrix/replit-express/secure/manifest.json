@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "replit-express-secure",
+  "stack": "replit-express",
+  "variant": "secure",
+  "description": "Replit Express fixture with server only model configuration and bounded payment and AI handlers.",
+  "repositoryRoot": "repository",
+  "osvResult": "tool-results/osv.json",
+  "expectations": {
+    "repository": {
+      "present": [],
+      "absentRuleIds": [
+        "SEC_SECRET_019",
+        "PAY_WEBHOOK_001",
+        "PAY_PRICE_001",
+        "REL_AICOST_001"
+      ]
+    },
+    "dependencies": {
+      "present": [],
+      "absentRuleIds": ["DEP_VULN_001"]
+    }
+  }
+}

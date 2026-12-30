@@ -1,0 +1,17 @@
+{
+  "results": [
+    {
+      "source": { "path": "package-lock.json" },
+      "packages": [
+        {
+          "package": {
+            "name": "fixture-static-builder",
+            "version": "5.0.1",
+            "ecosystem": "npm"
+          },
+          "vulnerabilities": []
+        }
+      ]
+    }
+  ]
+}

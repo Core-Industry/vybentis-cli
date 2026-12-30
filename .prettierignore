@@ -1,0 +1,7 @@
+coverage
+dist
+fixtures
+node_modules
+plugin/scripts
+pnpm-lock.yaml
+THIRD_PARTY_NOTICES.txt

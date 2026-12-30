@@ -1,0 +1,57 @@
+{
+  "name": "@vybentis/cli",
+  "version": "0.1.0",
+  "description": "Evidence based local and CI production readiness scanner",
+  "license": "Apache-2.0",
+  "author": "Isam Al-Ani",
+  "homepage": "https://github.com/Core-Industry/vybentis-cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Core-Industry/vybentis-cli.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/Core-Industry/vybentis-cli/issues"
+  },
+  "keywords": [
+    "security",
+    "scanner",
+    "cli",
+    "supabase",
+    "firebase",
+    "stripe",
+    "sarif",
+    "ai-coding"
+  ],
+  "type": "module",
+  "files": [
+    "assets",
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "bin": {
+    "vybentis": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=22.0.0 <25"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "pnpm build",
+    "release:check": "node scripts/release-check.mjs"
+  },
+  "devDependencies": {
+    "@vybentis/contracts": "workspace:*",
+    "@vybentis/mcp": "workspace:*",
+    "@vybentis/report": "workspace:*",
+    "@vybentis/scanner-core": "workspace:*",
+    "yaml": "2.8.3",
+    "zod": "catalog:"
+  }
+}

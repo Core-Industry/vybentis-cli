@@ -1,0 +1,26 @@
+{
+  "name": "vybentis",
+  "version": "0.1.0",
+  "description": "Scan the current project locally for launch blocking security, payment and AI cost problems, then fix them one by one.",
+  "author": {
+    "name": "Isam Al-Ani"
+  },
+  "homepage": "https://vybentis.dev",
+  "repository": "https://github.com/Core-Industry/vybentis-cli",
+  "license": "Apache-2.0",
+  "keywords": ["security", "scanner", "supabase", "firebase", "stripe"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Vybentis",
+    "shortDescription": "Local pre-launch checks with evidence",
+    "longDescription": "Runs the bundled Vybentis CLI on the current project. It checks for committed secrets, open Supabase and Firebase rules, unverified Stripe webhooks, client controlled prices and unbounded AI calls, and shows file and line evidence. No account is needed and no source code is uploaded.",
+    "developerName": "Isam Al-Ani, Core Industry",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://vybentis.dev",
+    "defaultPrompt": [
+      "Scan this project with Vybentis",
+      "Fix the Vybentis findings one by one"
+    ]
+  }
+}

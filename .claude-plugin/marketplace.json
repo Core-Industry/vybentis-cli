@@ -1,0 +1,15 @@
+{
+  "name": "vybentis",
+  "owner": {
+    "name": "Isam Al-Ani"
+  },
+  "description": "Vybentis local pre-launch checks for coding agents",
+  "plugins": [
+    {
+      "name": "vybentis",
+      "source": "./plugin",
+      "description": "Scan the current project locally for launch blocking security, payment and AI cost problems, then fix them one by one.",
+      "category": "security"
+    }
+  ]
+}

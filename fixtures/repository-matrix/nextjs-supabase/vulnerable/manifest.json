@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "nextjs-supabase-vulnerable",
+  "stack": "nextjs-supabase",
+  "variant": "vulnerable",
+  "description": "Next.js App Router fixture with unsafe Supabase migration, payment and AI implementation signals.",
+  "repositoryRoot": "repository",
+  "osvResult": "tool-results/osv.json",
+  "expectations": {
+    "repository": {
+      "present": [
+        { "ruleId": "SEC_SECRET_019", "asset": "src/config.ts" },
+        {
+          "ruleId": "SEC_RLS_010",
+          "asset": "supabase/migrations/001_teams.sql"
+        },
+        {
+          "ruleId": "SEC_RLS_017",
+          "asset": "supabase/migrations/001_teams.sql"
+        },
+        {
+          "ruleId": "PAY_WEBHOOK_001",
+          "asset": "app/api/stripe-webhook/route.ts"
+        },
+        { "ruleId": "PAY_PRICE_001", "asset": "app/api/checkout/route.ts" },
+        { "ruleId": "REL_AICOST_001", "asset": "app/api/ai/route.ts" }
+      ],
+      "absentRuleIds": ["SEC_FIREBASE_001", "SEC_RLS_003", "SEC_RLS_004"]
+    },
+    "dependencies": {
+      "present": [{ "ruleId": "DEP_VULN_001", "asset": "package-lock.json" }],
+      "absentRuleIds": []
+    }
+  }
+}

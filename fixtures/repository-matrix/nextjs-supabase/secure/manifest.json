@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "nextjs-supabase-secure",
+  "stack": "nextjs-supabase",
+  "variant": "secure",
+  "description": "Next.js App Router fixture with server only secrets and bounded Supabase, payment and AI controls.",
+  "repositoryRoot": "repository",
+  "osvResult": "tool-results/osv.json",
+  "expectations": {
+    "repository": {
+      "present": [],
+      "absentRuleIds": [
+        "SEC_SECRET_019",
+        "SEC_RLS_010",
+        "SEC_RLS_017",
+        "PAY_WEBHOOK_001",
+        "PAY_PRICE_001",
+        "REL_AICOST_001"
+      ]
+    },
+    "dependencies": {
+      "present": [],
+      "absentRuleIds": ["DEP_VULN_001"]
+    }
+  }
+}

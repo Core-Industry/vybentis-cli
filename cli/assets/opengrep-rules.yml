@@ -1,0 +1,31 @@
+rules:
+  - id: vybentis.javascript.dynamic-eval
+    message: Replace dynamic eval with a typed parser or an explicit allowlist.
+    severity: ERROR
+    languages: [javascript, typescript]
+    patterns:
+      - pattern: eval($VALUE)
+
+  - id: vybentis.javascript.shell-command
+    message: Use a fixed executable with an argument array and never interpolate request data into a shell command.
+    severity: ERROR
+    languages: [javascript, typescript]
+    patterns:
+      - pattern-either:
+          - pattern: exec($COMMAND, ...)
+          - pattern: execSync($COMMAND, ...)
+
+  - id: vybentis.javascript.unsafe-html
+    message: Sanitize trusted markup through a reviewed allowlist before using dangerouslySetInnerHTML.
+    severity: WARNING
+    languages: [javascript, typescript]
+    pattern: "<$ELEMENT dangerouslySetInnerHTML={{__html: $VALUE}} />"
+
+  - id: vybentis.javascript.raw-sql-template
+    message: Replace interpolated raw SQL with parameterized queries and allowlisted identifiers.
+    severity: ERROR
+    languages: [javascript, typescript]
+    patterns:
+      - pattern-either:
+          - pattern: $DB.$unsafe(`...${$VALUE}...`)
+          - pattern: $DB.raw(`...${$VALUE}...`)

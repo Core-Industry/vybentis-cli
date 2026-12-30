@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vybentis.dev/schemas/config-v1.json",
+  "title": "Vybentis project configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version"],
+  "properties": {
+    "version": { "const": 1 },
+    "project": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "profile": { "enum": ["complete"], "default": "complete" },
+    "include_rules": {
+      "type": "array",
+      "maxItems": 500,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 120,
+        "pattern": "^[A-Z][A-Z0-9_]+$"
+      },
+      "default": []
+    },
+    "exclude_rules": {
+      "type": "array",
+      "maxItems": 500,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 3,
+        "maxLength": 120,
+        "pattern": "^[A-Z][A-Z0-9_]+$"
+      },
+      "default": []
+    },
+    "targets": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^(?:http://(?![^/?#]*@)(?:\\[[0-9A-Fa-f:.]+\\]|[^/?#:@]+)(?::80)?(?:/[^?#]*)?(?:#[^?]*)?$|https://(?![^/?#]*@)(?:\\[[0-9A-Fa-f:.]+\\]|[^/?#:@]+)(?::443)?(?:/[^?#]*)?(?:#[^?]*)?$)",
+          "maxLength": 2048,
+          "description": "Default report target. Runtime validation rejects credentials, query parameters and nonstandard web ports. Local mode records this target but does not fetch it."
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "include": { "type": "array", "items": { "type": "string" } },
+        "exclude": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fail_on": {
+          "enum": ["info", "low", "medium", "high", "critical"],
+          "default": "high"
+        },
+        "require_categories": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "default": [],
+          "items": {
+            "enum": [
+              "security",
+              "privacy",
+              "reliability",
+              "seo",
+              "ai_readiness",
+              "accessibility",
+              "performance",
+              "code_quality"
+            ]
+          }
+        }
+      }
+    },
+    "privacy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "upload_source": { "const": false }
+      }
+    }
+  }
+}

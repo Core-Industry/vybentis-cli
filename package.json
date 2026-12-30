@@ -1,0 +1,45 @@
+{
+  "name": "vybentis-cli-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "author": "Isam Al-Ani",
+  "type": "module",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=22.0.0 <25",
+    "pnpm": ">=10.33.0 <11"
+  },
+  "pnpm": {
+    "overrides": {
+      "brace-expansion@>=4.0.0 <5.0.12": "5.0.12",
+      "minimatch@>=10.0.0 <11.0.8": "11.0.31",
+      "vite@>=8.2.0 <8.2.5": "8.2.6"
+    },
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
+  "scripts": {
+    "build": "pnpm --filter @vybentis/cli build && node scripts/plugin.mjs",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm plugin:check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "pack:smoke": "node cli/scripts/pack-smoke.mjs",
+    "plugin:build": "node scripts/plugin.mjs",
+    "plugin:check": "node scripts/plugin.mjs --check",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.9.0",
+    "prettier": "3.9.6",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.67.0",
+    "vitest": "4.1.12"
+  }
+}
