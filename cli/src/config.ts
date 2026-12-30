@@ -111,10 +111,7 @@ profile: complete
 include_rules: []
 exclude_rules: []
 repository:
-  include:
-    - src/**
-    - supabase/**
-    - firebase.json
+  include: []
   exclude:
     - dist/**
     - .next/**
