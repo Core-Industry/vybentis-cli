@@ -44491,7 +44491,7 @@ var DEFAULT_MAX_REQUEST_BODY_SIZE = 4 * 1024 * 1024;
 function repositoryRule(input2) {
   return ruleMetadataSchema.parse({
     id: input2.id,
-    version: "1.0.0",
+    version: input2.version ?? "1.0.0",
     category: input2.category,
     severity: input2.severity,
     defaultConfidence: input2.confidence,
@@ -44607,6 +44607,7 @@ var repositoryRules = {
   }),
   publicServerSecret: repositoryRule({
     id: "SEC_SECRET_019",
+    version: "1.1.0",
     category: "security",
     severity: "critical",
     confidence: "high",
@@ -46121,7 +46122,7 @@ function scanSecrets(file2, collector) {
   scanRegex(
     file2,
     repositoryRules.publicServerSecret,
-    /\b(?:NEXT_PUBLIC_|VITE_|REACT_APP_)(?:[A-Z0-9_]*(?:SECRET|PRIVATE_KEY|SERVICE_ROLE|SIGNING_KEY|API_KEY))[A-Z0-9_]*\s*=\s*["']?([^\s"']{8,})/gi,
+    /\b(?:NEXT_PUBLIC_|VITE_|REACT_APP_)(?!FIREBASE_API_KEY\s*=)(?:[A-Z0-9_]*(?:SECRET|PRIVATE_KEY|SERVICE_ROLE|SIGNING_KEY|API_KEY))[A-Z0-9_]*\s*=\s*["']?([^\s"']{8,})/gi,
     collector,
     1
   );
@@ -48286,7 +48287,7 @@ var FULL_RULE_FACTORS = Object.freeze({
   "SEC_SECRET_009@1.0.0": 1e4,
   "SEC_SECRET_010@1.0.0": 1e4,
   "SEC_SECRET_011@1.0.0": 1e4,
-  "SEC_SECRET_019@1.0.0": 1e4,
+  "SEC_SECRET_019@1.1.0": 1e4,
   "SEC_STATIC_001@1.0.0": 1e4
 });
 var PROFILE_POLICIES = Object.freeze({
@@ -49752,10 +49753,43 @@ var activeRuleMetadataGoldenDigests = {
   "SEC_SECRET_009@1.0.0": "sha256:9226df142f88e93a25e1fc647ad895fe3d176e879507cf6c886ff3cc0c6a6c84",
   "SEC_SECRET_010@1.0.0": "sha256:69d2b764934546f4a56c1eed99a1e7c9347d55b423480e39b6523ee46c36d0c3",
   "SEC_SECRET_011@1.0.0": "sha256:95fc0f1647a45aebf590a9f8808c414a8f6b6de37a02c0e3b8a05d3b1fdf3868",
-  "SEC_SECRET_019@1.0.0": "sha256:4a4d8d158ca14885727537a9aeea8719ca59d246dd14f901f608681f24395f3e",
+  "SEC_SECRET_019@1.1.0": "sha256:7aadef1ed5e15e03439ad0eaae9b20c54617fdf3bb9ddafa11c955c7e4800b6e",
   "SEC_STATIC_001@1.0.0": "sha256:09691b69471f32b4f33888b36b0a623f5bb57a6c09797c7b2442dd4245799ff2"
 };
-var archivedRuleMetadata = [];
+var archivedRuleMetadata = [
+  {
+    id: "SEC_SECRET_019",
+    version: "1.0.0",
+    category: "security",
+    severity: "critical",
+    defaultConfidence: "high",
+    scopes: ["repository"],
+    title: {
+      en: "Server credential uses a public client environment prefix",
+      de: "Serverzugang verwendet einen \xF6ffentlichen Client Pr\xE4fix"
+    },
+    description: {
+      en: "Server credential uses a public client environment prefix",
+      de: "Serverzugang verwendet einen \xF6ffentlichen Client Pr\xE4fix"
+    },
+    impact: {
+      en: "The observed public environment assignment can cause the build tool to embed the server credential in client assets retrievable by every application visitor.",
+      de: "Die beobachtete \xF6ffentliche Umgebungszuweisung kann dazu f\xFChren, dass das Build Werkzeug den Serverzugang in Client Assets einbettet, die jeder Anwendungsbesucher abrufen kann."
+    },
+    remediation: {
+      en: "Remove the public prefix, rotate any exposed credential, and access it only behind a server authorization boundary.",
+      de: "Entfernen Sie den \xF6ffentlichen Pr\xE4fix, rotieren Sie offengelegte Zug\xE4nge und verwenden Sie diese nur hinter einer serverseitigen Autorisierungsgrenze."
+    },
+    verification: [
+      {
+        en: "Rescan the repository and verify that this exact rule no longer produces evidence.",
+        de: "Pr\xFCfen Sie das Repository erneut und best\xE4tigen Sie, dass diese Regel keine Evidenz mehr erzeugt."
+      }
+    ],
+    standards: ["CWE-200", "CWE-798"],
+    evidenceKinds: ["repository_env_assignment", "repository_source"]
+  }
+];
 function ruleMetadataDigest(metadata) {
   return `sha256:${createHash4("sha256").update(JSON.stringify(metadata), "utf8").digest("hex")}`;
 }

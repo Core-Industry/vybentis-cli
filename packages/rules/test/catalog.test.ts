@@ -24,7 +24,7 @@ const LOCAL_RULE_IDENTITIES = [
   "SEC_SECRET_009@1.0.0",
   "SEC_SECRET_010@1.0.0",
   "SEC_SECRET_011@1.0.0",
-  "SEC_SECRET_019@1.0.0",
+  "SEC_SECRET_019@1.1.0",
   "SEC_STATIC_001@1.0.0"
 ] as const;
 
@@ -37,7 +37,7 @@ describe("rule catalog identities", () => {
       [repositoryRules.publicServerSecret]
     );
     expect(repositoryRules.publicServerSecret).toMatchObject({
-      version: "1.0.0",
+      version: "1.1.0",
       severity: "critical",
       defaultConfidence: "high"
     });
@@ -49,7 +49,7 @@ describe("rule catalog identities", () => {
         repositoryRules.publicServerSecret,
         repositoryRules.publicServerSecret
       ])
-    ).toThrow("duplicate_rule_identity:SEC_SECRET_019@1.0.0");
+    ).toThrow("duplicate_rule_identity:SEC_SECRET_019@1.1.0");
   });
 
   it("contains exactly the rules that a local scan can report", () => {

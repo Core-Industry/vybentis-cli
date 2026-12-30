@@ -8,6 +8,7 @@ import {
 
 function repositoryRule(input: {
   id: string;
+  version?: string;
   category: Category;
   severity: Severity;
   confidence: Confidence;
@@ -22,7 +23,7 @@ function repositoryRule(input: {
 }): RuleMetadata {
   return ruleMetadataSchema.parse({
     id: input.id,
-    version: "1.0.0",
+    version: input.version ?? "1.0.0",
     category: input.category,
     severity: input.severity,
     defaultConfidence: input.confidence,
@@ -156,6 +157,7 @@ export const repositoryRules = {
   }),
   publicServerSecret: repositoryRule({
     id: "SEC_SECRET_019",
+    version: "1.1.0",
     category: "security",
     severity: "critical",
     confidence: "high",

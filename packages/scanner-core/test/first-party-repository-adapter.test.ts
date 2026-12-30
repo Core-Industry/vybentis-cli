@@ -1782,6 +1782,43 @@ describe("first party repository rules", () => {
     );
   });
 
+  it.each(["NEXT_PUBLIC_", "VITE_", "REACT_APP_"])(
+    "ignores the public Firebase web API key but reports server secrets with %s",
+    async (prefix) => {
+      const names = [
+        "FIREBASE_API_KEY",
+        "FIREBASE_ADMIN_API_KEY",
+        "FIREBASE_API_KEY_SECRET",
+        "FIREBASE_PRIVATE_KEY",
+        "STRIPE_SECRET_KEY",
+        "OPENAI_API_KEY"
+      ];
+      const result = await scanFirstPartyRepository({
+        files: [
+          {
+            path: ".env",
+            content: names
+              .map((name) => `${prefix}${name}=synthetic-fixture-value`)
+              .join("\n")
+          },
+          {
+            path: "src/config.ts",
+            content: `export const ${prefix}FIREBASE_API_KEY = "synthetic-fixture-value";`
+          }
+        ],
+        observedAt: "2026-08-23T20:00:00.000Z"
+      });
+      expect(
+        result.findings.map(({ ruleId, evidence }) => [
+          ruleId,
+          evidence[0]?.location
+        ])
+      ).toEqual(
+        [2, 3, 4, 5, 6].map((line) => ["SEC_SECRET_019", `.env:${line}`])
+      );
+    }
+  );
+
   it("keeps the broader public prefix signal at review confidence", async () => {
     const observedAt = "2026-08-23T20:00:00.000Z";
     const content = await readFile(
@@ -1799,7 +1836,7 @@ describe("first party repository rules", () => {
       ({ ruleId }) => ruleId === "SEC_SECRET_019"
     );
     expect(rawFinding).toMatchObject({
-      ruleVersion: "1.0.0",
+      ruleVersion: "1.1.0",
       severity: "critical",
       confidence: "high"
     });

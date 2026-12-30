@@ -425,6 +425,7 @@ describe("readiness scoring policy 2.0.0 golden vectors", () => {
       findings: [
         finding(50, {
           ruleId: "SEC_SECRET_019",
+          ruleVersion: "1.1.0",
           severity: "critical",
           confidence: "confirmed"
         })

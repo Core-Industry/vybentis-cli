@@ -228,10 +228,11 @@ function scanSecrets(file: ScanFile, collector: BoundedMatchCollector): void {
     collector,
     0
   );
+  // The Firebase web API key identifies the project and belongs in the browser.
   scanRegex(
     file,
     repositoryRules.publicServerSecret,
-    /\b(?:NEXT_PUBLIC_|VITE_|REACT_APP_)(?:[A-Z0-9_]*(?:SECRET|PRIVATE_KEY|SERVICE_ROLE|SIGNING_KEY|API_KEY))[A-Z0-9_]*\s*=\s*["']?([^\s"']{8,})/gi,
+    /\b(?:NEXT_PUBLIC_|VITE_|REACT_APP_)(?!FIREBASE_API_KEY\s*=)(?:[A-Z0-9_]*(?:SECRET|PRIVATE_KEY|SERVICE_ROLE|SIGNING_KEY|API_KEY))[A-Z0-9_]*\s*=\s*["']?([^\s"']{8,})/gi,
     collector,
     1
   );

@@ -35,8 +35,8 @@ const activeRuleMetadataGoldenDigests = {
     "sha256:69d2b764934546f4a56c1eed99a1e7c9347d55b423480e39b6523ee46c36d0c3",
   "SEC_SECRET_011@1.0.0":
     "sha256:95fc0f1647a45aebf590a9f8808c414a8f6b6de37a02c0e3b8a05d3b1fdf3868",
-  "SEC_SECRET_019@1.0.0":
-    "sha256:4a4d8d158ca14885727537a9aeea8719ca59d246dd14f901f608681f24395f3e",
+  "SEC_SECRET_019@1.1.0":
+    "sha256:7aadef1ed5e15e03439ad0eaae9b20c54617fdf3bb9ddafa11c955c7e4800b6e",
   "SEC_STATIC_001@1.0.0":
     "sha256:09691b69471f32b4f33888b36b0a623f5bb57a6c09797c7b2442dd4245799ff2"
 } as const;
@@ -46,7 +46,40 @@ const activeRuleMetadataGoldenDigests = {
  * completed. Historical entries are append only. Changing an existing entry
  * would change customer explanations for the same immutable rule identity.
  */
-const archivedRuleMetadata: readonly RuleMetadata[] = [];
+const archivedRuleMetadata: readonly RuleMetadata[] = [
+  {
+    id: "SEC_SECRET_019",
+    version: "1.0.0",
+    category: "security",
+    severity: "critical",
+    defaultConfidence: "high",
+    scopes: ["repository"],
+    title: {
+      en: "Server credential uses a public client environment prefix",
+      de: "Serverzugang verwendet einen öffentlichen Client Präfix"
+    },
+    description: {
+      en: "Server credential uses a public client environment prefix",
+      de: "Serverzugang verwendet einen öffentlichen Client Präfix"
+    },
+    impact: {
+      en: "The observed public environment assignment can cause the build tool to embed the server credential in client assets retrievable by every application visitor.",
+      de: "Die beobachtete öffentliche Umgebungszuweisung kann dazu führen, dass das Build Werkzeug den Serverzugang in Client Assets einbettet, die jeder Anwendungsbesucher abrufen kann."
+    },
+    remediation: {
+      en: "Remove the public prefix, rotate any exposed credential, and access it only behind a server authorization boundary.",
+      de: "Entfernen Sie den öffentlichen Präfix, rotieren Sie offengelegte Zugänge und verwenden Sie diese nur hinter einer serverseitigen Autorisierungsgrenze."
+    },
+    verification: [
+      {
+        en: "Rescan the repository and verify that this exact rule no longer produces evidence.",
+        de: "Prüfen Sie das Repository erneut und bestätigen Sie, dass diese Regel keine Evidenz mehr erzeugt."
+      }
+    ],
+    standards: ["CWE-200", "CWE-798"],
+    evidenceKinds: ["repository_env_assignment", "repository_source"]
+  }
+];
 
 function ruleMetadataDigest(metadata: RuleMetadata): `sha256:${string}` {
   return `sha256:${createHash("sha256")

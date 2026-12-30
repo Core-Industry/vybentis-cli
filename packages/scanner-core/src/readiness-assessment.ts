@@ -119,7 +119,7 @@ const FULL_RULE_FACTORS = Object.freeze({
   "SEC_SECRET_009@1.0.0": 10_000,
   "SEC_SECRET_010@1.0.0": 10_000,
   "SEC_SECRET_011@1.0.0": 10_000,
-  "SEC_SECRET_019@1.0.0": 10_000,
+  "SEC_SECRET_019@1.1.0": 10_000,
   "SEC_STATIC_001@1.0.0": 10_000
 } as const) satisfies Readonly<Record<string, number>>;
 

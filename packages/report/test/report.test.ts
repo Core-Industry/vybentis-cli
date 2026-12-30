@@ -261,8 +261,8 @@ describe("report renderers", () => {
     expect(reportRuleMetadataRegistryStatus).toEqual({
       active: allRuleMetadata.length,
       golden: allRuleMetadata.length,
-      archived: 0,
-      resolved: allRuleMetadata.length
+      archived: 1,
+      resolved: allRuleMetadata.length + 1
     });
 
     const changed = allRuleMetadata.map((metadata, index) =>
