@@ -96,7 +96,7 @@ Weil ein lokaler Scan immer unvollständig ist, endet er ohne `--allow-partial` 
 
 ## Konfiguration
 
-`vybentis init` legt eine `.vybentis.yml` an. Prüfe darin die Liste `repository.include`: Die erzeugte Datei umfasst nur `src`, `supabase` und `firebase.json`. Dateien außerhalb der Liste werden nicht gescannt. Ohne Konfigurationsdatei wird das ganze Projekt gescannt, außer Ordnern wie `node_modules`, `.next` und `dist`.
+`vybentis init` legt eine `.vybentis.yml` mit einer leeren Liste `repository.include` an. Wie ohne Konfigurationsdatei berücksichtigt der integrierte Repository-Scan unterstützte Textdateien im ganzen Projekt, außer in ignorierten Ordnern wie `node_modules`, `.next` und `dist`. Mit einer nicht leeren Include-Liste kannst du diesen Scan einschränken. Bestehende Konfigurationsdateien werden durch `init` nicht geändert.
 
 ```yaml
 version: 1

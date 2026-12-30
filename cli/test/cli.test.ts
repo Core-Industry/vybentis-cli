@@ -611,6 +611,76 @@ describe("Vybentis CLI", () => {
     ).resolves.toBe(2);
   });
 
+  it("keeps the default local scan scope when initializing a project", async () => {
+    temporary = await mkdtemp(`${tmpdir()}/vybentis-cli-init-scope-`);
+    const rules = `rules_version = '2';
+service cloud.firestore {
+  match /{document=**} {
+    allow read, write: if true;
+  }
+}
+`;
+    await writeFile(resolve(temporary, "firestore.rules"), rules);
+    for (const directory of [
+      "app",
+      "api",
+      "dist",
+      ".next",
+      "node_modules",
+      ".git"
+    ]) {
+      await mkdir(resolve(temporary, directory));
+      await writeFile(resolve(temporary, directory, "firestore.rules"), rules);
+    }
+
+    const scan = async () => {
+      const output = capture();
+      const code = await runCli(
+        ["scan", temporary, "--local", "--allow-partial", "--format", "json"],
+        output.io,
+        {
+          now: () => new Date("2026-08-23T20:00:00.000Z"),
+          id: identityFactory(),
+          toolRunner: completedTools()
+        }
+      );
+      const report = JSON.parse(output.stdout()) as {
+        scan: {
+          findings: Array<{
+            rule_id: string;
+            evidence: Array<{ location?: string }>;
+          }>;
+        };
+      };
+      return {
+        code,
+        locations: report.scan.findings
+          .filter((finding) => finding.rule_id === "SEC_FIREBASE_001")
+          .flatMap((finding) =>
+            finding.evidence.map((evidence) => evidence.location)
+          )
+          .sort()
+      };
+    };
+
+    const before = await scan();
+    expect(before).toEqual({
+      code: 1,
+      locations: [
+        "api/firestore.rules:4",
+        "app/firestore.rules:4",
+        "firestore.rules:4"
+      ]
+    });
+
+    await expect(runCli(["init", temporary], capture().io)).resolves.toBe(0);
+    expect(await scan()).toEqual(before);
+    expect((await loadCliConfig(temporary)).repository).toEqual({
+      include: [],
+      exclude: ["dist/**", ".next/**"]
+    });
+  });
+
   it("honors repository include and exclude patterns", async () => {
     temporary = await mkdtemp(`${tmpdir()}/vybentis-cli-patterns-`);
     await writeFile(
