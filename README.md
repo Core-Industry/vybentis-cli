@@ -35,13 +35,14 @@ A local scan is therefore always partial, and the report says which parts were n
 The package is **not published on npm yet**. You need Node.js 22, 23 or 24 and a copy of this repository. The finished tool is already included, so there is nothing to build:
 
 ```sh
-node "/path/to/vybentis-cli/plugin/scripts/vybentis.mjs" scan "/path/to/your/project" --local --allow-partial
+git clone https://github.com/Core-Industry/vybentis-cli.git
+node vybentis-cli/plugin/scripts/vybentis.mjs scan "/path/to/your/project" --local --allow-partial
 ```
 
 If you want a `vybentis` command, build and install the package yourself. This needs pnpm:
 
 ```sh
-cd "/path/to/vybentis-cli"
+cd vybentis-cli
 pnpm install --frozen-lockfile
 cd cli
 pnpm pack
@@ -65,14 +66,14 @@ The plugin contains the finished tool. It needs Node.js, but no account and no n
 Claude Code:
 
 ```sh
-claude plugin marketplace add "/path/to/vybentis-cli"
+claude plugin marketplace add Core-Industry/vybentis-cli
 claude plugin install vybentis@vybentis
 ```
 
 Codex:
 
 ```sh
-codex plugin marketplace add "/path/to/vybentis-cli"
+codex plugin marketplace add Core-Industry/vybentis-cli
 codex plugin add vybentis@vybentis
 ```
 

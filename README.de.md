@@ -35,13 +35,14 @@ Ein lokaler Scan ist deshalb immer unvollständig. Der Bericht nennt die Teile, 
 Das Paket ist **noch nicht auf npm veröffentlicht**. Du brauchst Node.js 22, 23 oder 24 und eine Kopie dieses Repositorys. Das fertige Programm liegt schon bei, du musst nichts bauen:
 
 ```sh
-node "/pfad/zu/vybentis-cli/plugin/scripts/vybentis.mjs" scan "/pfad/zu/deinem/projekt" --local --allow-partial --locale de
+git clone https://github.com/Core-Industry/vybentis-cli.git
+node vybentis-cli/plugin/scripts/vybentis.mjs scan "/pfad/zu/deinem/projekt" --local --allow-partial --locale de
 ```
 
 Wenn du den Befehl `vybentis` haben möchtest, baue und installiere das Paket selbst. Dafür brauchst du pnpm:
 
 ```sh
-cd "/pfad/zu/vybentis-cli"
+cd vybentis-cli
 pnpm install --frozen-lockfile
 cd cli
 pnpm pack
@@ -65,14 +66,14 @@ Das Plugin enthält das fertige Programm. Es braucht Node.js, aber kein Konto un
 Claude Code:
 
 ```sh
-claude plugin marketplace add "/pfad/zu/vybentis-cli"
+claude plugin marketplace add Core-Industry/vybentis-cli
 claude plugin install vybentis@vybentis
 ```
 
 Codex:
 
 ```sh
-codex plugin marketplace add "/pfad/zu/vybentis-cli"
+codex plugin marketplace add Core-Industry/vybentis-cli
 codex plugin add vybentis@vybentis
 ```
 
